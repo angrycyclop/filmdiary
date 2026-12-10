@@ -1,0 +1,19 @@
+{
+  "name": "filmdiary",
+  "version": "1.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "npm run build:css && npm run build:vendor",
+    "build:css": "tailwindcss -c tailwind.config.cjs -i ./styles.source.css -o ./styles.css --minify",
+    "build:vendor": "node scripts/sync-vendor.mjs",
+    "test": "npm run build && playwright test"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.10.2",
+    "@playwright/test": "^1.56.1",
+    "jszip": "^3.10.1",
+    "leaflet": "1.9.4",
+    "tailwindcss": "3.4.17"
+  }
+}
